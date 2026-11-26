@@ -557,6 +557,26 @@
         /* not available here */
       }
     }
+    /* glove cursor: show the "pressed" glove while the pointer is down (at least 140 ms so quick taps are visible) */
+    let pressTimer = 0,
+      pressAt = 0;
+    stage.addEventListener(
+      "pointerdown",
+      () => {
+        clearTimeout(pressTimer);
+        pressAt = performance.now();
+        stage.classList.add("pressed");
+      },
+      true,
+    );
+    const release = () => {
+      clearTimeout(pressTimer);
+      const wait = Math.max(0, 140 - (performance.now() - pressAt));
+      pressTimer = setTimeout(() => stage.classList.remove("pressed"), wait);
+    };
+    addEventListener("pointerup", release);
+    addEventListener("pointercancel", release);
+    addEventListener("blur", release);
     addEventListener("keydown", (e) => {
       if (e.key === "m" || e.key === "M") toggleMute();
       else if (e.key === "f" || e.key === "F") toggleFull();

@@ -64,9 +64,17 @@ button {
   border-radius: 6px;
 }
 #stage.playing {
+  /* Pointing glove: the fingertip is the click point (hot spot 16,5). */
   cursor:
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='42' height='42' viewBox='0 0 42 42'><circle cx='21' cy='21' r='15' fill='%23fff6bf' fill-opacity='.78' stroke='white' stroke-width='6'/><circle cx='21' cy='21' r='15' fill='none' stroke='%23f4b928' stroke-width='3'/><circle cx='21' cy='21' r='4.5' fill='%23ff6b6b'/><circle cx='15.5' cy='14.5' r='3' fill='white' fill-opacity='.9'/></svg>")
-      21 21,
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'><g stroke='%231d2b4f' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round'><rect x='12' y='4.5' width='9' height='24' rx='4.5' fill='white'/><rect x='8.5' y='19' width='29' height='21' rx='9' fill='white'/><ellipse cx='9.2' cy='29' rx='4.6' ry='6.2' fill='white'/><rect x='14.5' y='35' width='18' height='6' rx='2.5' fill='%23ff5a5f'/></g><rect x='13.4' y='17.6' width='6.2' height='3.6' fill='white'/><g stroke='%231d2b4f' stroke-width='2' stroke-linecap='round' fill='none'><path d='M21.5 24.5v5M27 24.5v5M32.5 24.5v5'/></g><path d='M31 3.5l1.3 3 3 1.3-3 1.3-1.3 3-1.3-3-3-1.3 3-1.3z' fill='%23ffc83d' stroke='%231d2b4f' stroke-width='1.4' stroke-linejoin='round'/></svg>")
+      16 5,
+    pointer;
+}
+#stage.playing.pressed {
+  /* Pressed glove: finger pushed in, tap marks on top (hot spot 16,8 keeps the tip on the same spot). */
+  cursor:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'><g stroke='%231d2b4f' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round'><rect x='12' y='8' width='9' height='21' rx='4.5' fill='white'/><rect x='8.5' y='21' width='29' height='19' rx='9' fill='white'/><ellipse cx='9.2' cy='30' rx='4.6' ry='5.6' fill='white'/><rect x='14.5' y='35.5' width='18' height='5.5' rx='2.5' fill='%23ff5a5f'/></g><rect x='13.4' y='19.6' width='6.2' height='3.6' fill='white'/><g stroke='%231d2b4f' stroke-width='2' stroke-linecap='round' fill='none'><path d='M21.5 26v4M27 26v4M32.5 26v4'/></g><path d='M16.5 1.4v3M9 3.4l2.2 2.2M24 3.4l-2.2 2.2' stroke='%23ff5a5f' stroke-width='2.6' stroke-linecap='round' fill='none'/></svg>")
+      16 8,
     pointer;
 }
 
@@ -221,28 +229,17 @@ button {
 }
 .tile.star .face {
   background: linear-gradient(160deg, #ffe27a, #ffb100 70%);
-  clip-path: polygon(
-    50% 2%,
-    62% 35%,
-    98% 36%,
-    69% 58%,
-    80% 94%,
-    50% 72%,
-    20% 94%,
-    31% 58%,
-    2% 36%,
-    38% 35%
-  );
-  padding-top: 30px;
+  clip-path: polygon(50% 6%, 64.1% 34.6%, 95.6% 39.2%, 72.8% 61.4%, 78.2% 92.8%, 50% 78%, 21.8% 92.8%, 27.2% 61.4%, 4.4% 39.2%, 35.9% 34.6%);
+  padding-top: 17px;
 }
 .tile.star small {
   display: block;
-  font: 20px/1 var(--font-display);
+  font: 15px/1 var(--font-display);
   color: var(--blue);
 }
 .tile.star b {
   display: block;
-  font: 50px/1 var(--font-display);
+  font: 42px/1 var(--font-display);
   color: var(--navy);
 }
 .tile.badge {

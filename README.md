@@ -56,6 +56,7 @@ The demo requests Fredoka and Lilita One from Google Fonts. If no internet conne
 - **M:** mute or unmute game sounds.
 - **Esc:** close the instructions or return to the game menu.
 - **Home icon:** return to the main game-selection page.
+- **Cursor:** during play the mouse becomes a pointing glove. The fingertip is the click point, and the glove presses in while a button is held. Touch screens show no cursor.
 
 Portrait phones display a prompt asking the player to rotate the device sideways.
 
@@ -93,4 +94,4 @@ The old Adobe Animate games are references for the activity concept only. Future
 ## Credits
 
 Created by **Ehsan Ashour Zadeh** for **SMART English**.
-@2026
+© 2026
